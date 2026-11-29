@@ -40,6 +40,7 @@ jobs:
 
       - name: Run tests and typecheck
         run: |
+          pnpm build:packages
           pnpm test
           pnpm typecheck
           go test -C launcher -v ./...
