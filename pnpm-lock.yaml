@@ -35,9 +35,15 @@ importers:
       '@guitar-practice/alphatab-adapter':
         specifier: workspace:*
         version: link:../../packages/alphatab-adapter
+      '@guitar-practice/audio-engine':
+        specifier: workspace:*
+        version: link:../../packages/audio-engine
       '@guitar-practice/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@guitar-practice/study-project':
+        specifier: workspace:*
+        version: link:../../packages/study-project
       '@jsverse/transloco':
         specifier: 8.4.0
         version: 8.4.0(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2))(rxjs@7.8.2)(typescript@5.9.3)
@@ -67,7 +73,19 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/audio-engine:
+    dependencies:
+      '@guitar-practice/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/core: {}
+
+  packages/study-project:
+    dependencies:
+      '@guitar-practice/core':
+        specifier: workspace:*
+        version: link:../core
 
 packages:
 
