@@ -8,6 +8,8 @@ The goal is to provide an environment for learning guitar parts through interact
 
 The project is also an experiment in AI-assisted software development, with human supervision of architectural decisions and validation.
 
+**Live demo:** [https://www.nospace.net/gtt](https://www.nospace.net/gtt)
+
 **Current status:** M0–M3 are complete. **M4 — Playback & Fretboard**, **M5 — Guitar Capture & Play Session**, and **M6 — Storage & Projects** are functionally implemented, with manual browser verification, real-guitar device calibration, and historical Playwright test debt still open. See [TODO.md](TODO.md) and [docs/M5_M6_PLAN.md](docs/M5_M6_PLAN.md).
 
 ## Development Environment
@@ -302,8 +304,10 @@ For the M5/M6 implementation plan, see [docs/M5_M6_PLAN.md](docs/M5_M6_PLAN.md).
 
 ## Licensing
 
-The project's own distribution license has not yet been selected.
+Guitar Tab Trainer is licensed under the [MIT License](LICENSE).
 
-alphaTab is an independent project licensed under MPL-2.0. Its licensing and attribution requirements must be respected.
+Third-party components and attributions:
 
-Third-party assets and dependencies retain their respective licenses.
+- **alphaTab** is an independent project licensed under MPL-2.0. Its licensing and attribution requirements must be respected.
+- **Hendrix DSP** (`packages/audio-engine`) is a TypeScript port of Hendrix by Moonshroom Studio, originally released under the MIT License.
+- Other third-party assets (including Bravura fonts and SONiVOX SoundFont) and dependencies retain their respective licenses.
