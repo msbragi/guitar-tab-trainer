@@ -83,6 +83,14 @@ la sessione. Nessun tab aggiuntivo o finestra separata.
 Il ripristino della sola sessione corrente in IndexedDB è già parte di M4.
 La scelta M6 riguarda la gestione persistente dei progetti.
 
+## Distribuzione portatile e CI/CD (GitHub Actions)
+
+- [x] Aggiungere `launcher/` in Go (micro-server HTTP locale su `127.0.0.1:47173`, `go:embed` della build web, MIME type e health check) con test automatici (`go test ./...`).
+- [x] Rendere dinamica la versione mostrata in header (`AppHeader`) e nel launcher così da allinearla automaticamente al tag di release (`vX.Y.Z`).
+- [x] Aggiungere `scripts/build-launcher.mjs` (`pnpm build:launcher`) per generare in locale e in CI i 4 artefatti (Windows, Linux, macOS arm64/amd64, bundle web `.zip` + `SHA256SUMS.txt`) in `dist/release/`.
+- [x] Aggiungere `.github/workflows/ci.yml` (test/typecheck/build) e `.github/workflows/release.yml` (pubblicazione automatica su GitHub Releases).
+- [x] Documentare build portatile e release in `README.md`.
+
 ## Modalità di lavoro
 
 Seguire AGENTS.md e le autorizzazioni del task. Per le modifiche UI l'utente

@@ -10,6 +10,7 @@
   "scripts": {
     "build:packages": "pnpm -r --filter './packages/**' build",
     "build": "pnpm build:packages && pnpm --filter @guitar-practice/web build",
+    "build:launcher": "node scripts/build-launcher.mjs",
     "typecheck": "pnpm build:packages && pnpm -r typecheck",
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "test": "pnpm check:boundaries && vitest run",

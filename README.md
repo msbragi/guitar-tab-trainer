@@ -8,7 +8,7 @@ The goal is to provide an environment for learning guitar parts through interact
 
 The project is also an experiment in AI-assisted software development, with human supervision of architectural decisions and validation.
 
-**Live demo:** [https://www.nospace.net/gtt](https://www.nospace.net/gtt)
+**Live demo:** [https://gtt.nospace.net](https://gtt.nospace.net)
 
 **Current status:** M0–M3 are complete. **M4 — Playback & Fretboard**, **M5 — Guitar Capture & Play Session**, and **M6 — Storage & Projects** are functionally implemented, with manual browser verification, real-guitar device calibration, and historical Playwright test debt still open. See [TODO.md](TODO.md) and [docs/M5_M6_PLAN.md](docs/M5_M6_PLAN.md).
 
@@ -178,6 +178,31 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/dist/web/brows
 The application works without an Internet connection when served locally with its bundled assets.
 
 It is not currently a Progressive Web App (PWA) capable of offline startup from a previously visited remote website.
+
+## Portable Releases and CI/CD
+
+Standalone portable executables (embedding the production web bundle via a minimal Go HTTP server bound to `127.0.0.1:47173`) and a static web `.zip` archive can be built locally or automatically via GitHub Actions:
+
+```sh
+pnpm build:launcher -- --version 0.1.0
+```
+
+This generates the following artifacts in `dist/release/`:
+
+- `guitar-tab-trainer-windows-amd64.exe` (Windows)
+- `guitar-tab-trainer-linux-amd64` (Linux)
+- `guitar-tab-trainer-macos-arm64` and `guitar-tab-trainer-macos-amd64` (macOS)
+- `guitar-tab-trainer-web.zip` (static web bundle for Nginx/Apache/Caddy)
+- `SHA256SUMS.txt`
+
+The launcher accepts `--port <N>` (default `47173`), `--no-open`, and `--version`.
+
+For target-specific local builds (`--target windows`, `linux`, `macos`, `web`, `--skip-web-build`) and VPS deployment notes, see [docs/BUILD_AND_RELEASE.md](docs/BUILD_AND_RELEASE.md).
+
+GitHub Actions workflows:
+
+- `.github/workflows/ci.yml`: runs `pnpm test`, `pnpm typecheck`, `pnpm build`, and `go test -C launcher -v ./...` on pushes to `main` and pull requests.
+- `.github/workflows/release.yml`: builds and publishes all release artifacts to GitHub Releases when pushing a `v*` tag (e.g., `git tag v0.1.0 && git push origin v0.1.0`), or generates downloadable workflow artifacts when triggered manually via `workflow_dispatch`.
 
 ## Testing
 

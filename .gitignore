@@ -5,3 +5,5 @@ coverage/
 test-results/
 playwright-report/
 *.tsbuildinfo
+launcher/web/*
+!launcher/web/.gitkeep
